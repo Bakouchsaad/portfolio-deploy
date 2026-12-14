@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+<html lang="fr" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,10 @@
     content="Développeur avec plus de 3 ans d'expérience en conception d'applications performantes et scalables.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://github.com/BAKOUCHSAAD">
+  <meta property="og:image" content="./picture/web/profile.webp">
+  <meta name="theme-color" content="#FF6B2B">
   <title>Bakouch Saad — Développeur Mobile, Web & Backend</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2318181b%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27%23FF6B2B%27%3EBS%3C/text%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -186,6 +189,229 @@
       transition: border-color .18s
     }
 
+    /* ── showcase ── */
+    .stage {
+      background:
+        radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%),
+        linear-gradient(180deg, #f4f4f5, #e4e4e7);
+      min-height: 100%;
+    }
+
+    .dark .stage {
+      background:
+        radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--glow) 28%, transparent), transparent 70%),
+        linear-gradient(180deg, #18181b, #0f0f11);
+    }
+
+    .gal,
+    .no-sb {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-padding-inline: 2.5rem;
+    }
+
+    .gal::-webkit-scrollbar,
+    .no-sb::-webkit-scrollbar {
+      display: none
+    }
+
+    .phone {
+      position: relative;
+      display: block;
+      width: 190px;
+      aspect-ratio: 738 / 1600;
+      padding: 7px;
+      border-radius: 2.1rem;
+      background: linear-gradient(150deg, #3f3f46, #09090b 55%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 50px -18px rgba(0, 0, 0, .55), 0 6px 14px -6px rgba(0, 0, 0, .3);
+      transition: transform .3s cubic-bezier(.4, 0, .2, 1), box-shadow .3s;
+      cursor: zoom-in;
+    }
+
+    @media (min-width: 768px) {
+      .phone {
+        width: 210px
+      }
+    }
+
+    .phone::before,
+    .phone::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      width: 3px;
+      border-radius: 0 2px 2px 0;
+      background: #27272a;
+    }
+
+    .phone::before {
+      top: 22%;
+      height: 9%
+    }
+
+    .phone::after {
+      top: 34%;
+      height: 6%
+    }
+
+    .phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 1.65rem;
+      background: #18181b;
+      display: block;
+    }
+
+    .phone:hover {
+      transform: translateY(-6px)
+    }
+
+    .phone:focus-visible,
+    .browser:focus-visible,
+    .gal-btn:focus-visible {
+      outline: 2px solid #FF6B2B;
+      outline-offset: 4px
+    }
+
+    .phone-lg {
+      width: auto;
+      height: calc(100dvh - 15rem);
+      max-height: 860px;
+      cursor: default
+    }
+
+    .phone-lg:hover {
+      transform: none
+    }
+
+    .gal-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #fff;
+      color: #18181b;
+      border: 1px solid #e4e4e7;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+
+    .gal-btn:hover {
+      background: #FF6B2B;
+      border-color: #FF6B2B;
+      color: #fff
+    }
+
+    .dark .gal-btn {
+      background: #27272a;
+      border-color: #3f3f46;
+      color: #fff
+    }
+
+    .dark .gal-btn:hover {
+      background: #FF6B2B;
+      border-color: #FF6B2B
+    }
+
+    .browser {
+      display: block;
+      border-radius: .9rem;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 30px 60px -20px rgba(0, 0, 0, .45);
+      cursor: zoom-in;
+      transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .browser:hover {
+      transform: translateY(-4px)
+    }
+
+    .browser img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #f4f4f5;
+      border-bottom: 1px solid #e4e4e7
+    }
+
+    .browser-bar>span {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: #d4d4d8
+    }
+
+    .browser-bar>span:nth-child(1) {
+      background: #ff5f57
+    }
+
+    .browser-bar>span:nth-child(2) {
+      background: #febc2e
+    }
+
+    .browser-bar>span:nth-child(3) {
+      background: #28c840
+    }
+
+    .browser-url {
+      flex: 1;
+      margin-left: 10px;
+      font-size: 11px;
+      color: #71717a;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      text-align: left;
+      max-width: 260px
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 2.75rem;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      transition: background-color .2s
+    }
+
+    .lb-nav:hover {
+      background: #FF6B2B
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .reveal,
+      .phone,
+      .browser,
+      .card-h {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+
     [x-cloak] {
       display: none !important
     }
@@ -209,7 +435,7 @@
             :class="s==='services'?'on !text-zinc-900 dark:!text-white':''">Expertise</a></li>
         <li><a href="#work"
             class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-            :class="s==='work'?'on !text-zinc-900 dark:!text-white':''">Expériences</a></li>
+            :class="s==='work'?'on !text-zinc-900 dark:!text-white':''">Projets</a></li>
         <li><a href="#about"
             class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
             :class="s==='about'?'on !text-zinc-900 dark:!text-white':''">À propos</a></li>
@@ -267,7 +493,7 @@
         <li><a href="#services" @click="mm=false"
             class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Expertise</a></li>
         <li><a href="#work" @click="mm=false"
-            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Expériences</a></li>
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Projets</a></li>
         <li><a href="#about" @click="mm=false"
             class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">À propos</a></li>
         <li><a href="#reviews" @click="mm=false"
@@ -309,12 +535,12 @@
                 Full-Stack & DevOps, spécialisé en développement mobile avec Flutter. Plus
                 de 3 ans d'expérience dans la conception, le développement et le déploiement d'applications mobiles, web
                 et backend
-                performantes et évolutives.
+                performantes et évolutives.</strong>
             </p>
             <div class="reveal d3 flex flex-wrap gap-4">
               <a href="#work"
                 class="shimmer inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors text-sm">
-                Voir mes expériences
+                Voir mes projets
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -342,7 +568,7 @@
           <div class="reveal d2 flex justify-center md:justify-end">
             <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
               <div class="pf w-full h-full rounded-3xl">
-                <img src="./picture/link.png" alt="Bakouch Saad" loading="eager">
+                <img src="./picture/web/profile.webp" alt="Bakouch Saad" loading="eager">
               </div>
               <div
                 class="absolute -bottom-4 -left-4 bg-accent text-white font-display font-bold text-sm px-4 py-2.5 rounded-2xl shadow-lg">
@@ -415,277 +641,132 @@
     <!-- ═══ WORK ═══ -->
     <section id="work" class="py-24">
       <div class="max-w-6xl mx-auto px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Parcours</p>
-            <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Expériences
+            <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Projets &amp;
+              Expériences</h2>
           </div>
+          <p class="reveal d2 text-sm text-zinc-500 dark:text-zinc-400 max-w-sm">
+            Applications conçues et livrées en production. Cliquez sur un écran pour l'afficher en plein écran.
+          </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-10">
+          <template x-for="(p, pi) in projects" :key="p.id">
+            <article x-init="window.revealIO && window.revealIO.observe($el)"
+              class="reveal project rounded-3xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden">
+              <div class="grid lg:grid-cols-12">
 
-          <!-- G-CAR / G-APP -->
-          <article
-            class="card-h reveal group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent md:col-span-2">
-            <div
-              class="w-full h-72 md:h-96 bg-zinc-200 dark:bg-zinc-800 flex items-center overflow-x-auto snap-x snap-mandatory gap-4 px-6 py-4 hide-scrollbar"
-              style="scrollbar-width: none; -ms-overflow-style: none;">
-              <style>
-                .hide-scrollbar::-webkit-scrollbar {
-                  display: none;
-                }
-              </style>
-              <!-- G-CAR Images -->
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/home.png" class="w-full h-full object-contain" alt="Home"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/app_dash.jpeg" class="w-full h-full object-contain" alt="Dashboard"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/profil.jpeg" class="w-full h-full object-contain" alt="Profil"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/lavage.jpeg" class="w-full h-full object-contain" alt="Lavage"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/remplir_gazoil.jpeg" class="w-full h-full object-contain" alt="Gazoil"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/notif.jpeg" class="w-full h-full object-contain" alt="Local"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/operation.jpeg" class="w-full h-full object-contain" alt="Opération"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-car-picture/local.jpeg" class="w-full h-full object-contain" alt="Local"
-                  loading="lazy">
-              </div>
+                <!-- texte -->
+                <div class="lg:col-span-5 p-7 md:p-10 flex flex-col"
+                  :class="pi % 2 ? 'lg:order-2' : ''">
+                  <div class="flex items-center gap-3 mb-6">
+                    <span class="font-display font-bold text-sm text-zinc-300 dark:text-zinc-600"
+                      x-text="String(pi + 1).padStart(2, '0')"></span>
+                    <span class="h-px flex-1 bg-zinc-100 dark:bg-zinc-800"></span>
+                    <span
+                      class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full"
+                      x-text="p.company"></span>
+                    <span x-show="p.period"
+                      class="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full"
+                      x-text="p.period"></span>
+                  </div>
 
-            </div>
-            <div class="p-7 md:p-10">
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">G4S
-                  Maroc</span>
-                <span
-                  class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Mobile
-                  & Backend</span>
-              </div>
-              <h3 class="font-display font-bold text-2xl text-zinc-900 dark:text-white mb-2">G-CAR (Gestion de
-                Flotte)</h3>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-5">
+                  <p class="text-xs font-medium uppercase tracking-widest text-zinc-400 mb-2" x-text="p.kind"></p>
+                  <h3 class="font-display font-bold text-2xl md:text-3xl text-zinc-900 dark:text-white mb-4"
+                    x-text="p.title"></h3>
+                  <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-6" x-text="p.summary"></p>
 
-                <strong>G-CAR :</strong> Développement complet de l'application mobile et du backend Spring Boot pour la
-                gestion de flotte automobile. Affectation véhicules, cartes carburant, incidents, synchronisation en
-                temps réel.<br><br>
-                <strong>Backoffice Web :</strong> Développement de "Carnet de Bord", plateforme web de supervision de la
-                flotte automobile.
-              </p>
-            </div>
-          </article>
+                  <ul class="flex flex-col gap-2.5 mb-7">
+                    <template x-for="h in p.highlights">
+                      <li class="flex gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+                        <svg class="w-4 h-4 mt-0.5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24"
+                          stroke="currentColor" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span x-text="h"></span>
+                      </li>
+                    </template>
+                  </ul>
 
-          <!-- G-ROSTER -->
-          <article
-            class="card-h reveal group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
-            <div
-              class="w-full h-64 bg-zinc-200 dark:bg-zinc-800 flex items-center overflow-x-auto snap-x snap-mandatory gap-4 px-6 py-4 hide-scrollbar"
-              style="scrollbar-width: none; -ms-overflow-style: none;">
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_1.jpeg" class="w-full h-full object-contain" alt="Roster 1"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_2.jpeg" class="w-full h-full object-contain" alt="Roster 2"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_3.jpeg" class="w-full h-full object-contain" alt="Roster 3"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_4.jpeg" class="w-full h-full object-contain" alt="Roster 4"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_5.jpeg" class="w-full h-full object-contain" alt="Roster 5"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-roster-picture/roster_6.jpeg" class="w-full h-full object-contain" alt="Roster 6"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="p-6">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span
-                  class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">G4S
-                  Maroc</span>
-                <span
-                  class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Mobile</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-1.5">G-ROSTER (Planning & RH)
-              </h3>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Application de gestion des plannings et affectations du personnel. Consultation des rotations,
-                présences, demandes RH. Interface Flutter optimisée avec composants réutilisables.
-              </p>
-            </div>
-          </article>
+                  <div class="flex flex-wrap gap-2 mt-auto">
+                    <template x-for="t in p.stack">
+                      <span
+                        class="text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-3 py-1.5 rounded-lg"
+                        x-text="t"></span>
+                    </template>
+                  </div>
 
-          <!-- G-TECK -->
-          <article
-            class="card-h reveal group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
-            <div
-              class="w-full h-64 bg-zinc-200 dark:bg-zinc-800 flex items-center overflow-x-auto snap-x snap-mandatory gap-4 px-6 py-4 hide-scrollbar"
-              style="scrollbar-width: none; -ms-overflow-style: none;">
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-tech-picture/tech_1.jpeg" class="w-full h-full object-contain" alt="Tech 1"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-tech-picture/tech_2.jpeg" class="w-full h-full object-contain" alt="Tech 2"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-tech-picture/tech_3.jpeg" class="w-full h-full object-contain" alt="Tech 3"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/g-tech-picture/tech_4.jpeg" class="w-full h-full object-contain" alt="Tech 4"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="p-6">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span
-                  class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">G4S
-                  Maroc</span>
-                <span
-                  class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Mobile</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-1.5">G-TECK (Support &
-                Ticketing)</h3>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Application mobile de support technique. Intégration API iTop pour le cycle complet des tickets
-                (création, suivi). Suivi des incidents avec statuts, priorités et traçabilité complète.
-              </p>
-            </div>
-          </article>
+                  <button type="button" @click="openLb(pi, 0)"
+                    class="mt-7 self-start inline-flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-white hover:text-accent dark:hover:text-accent transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                    <span x-text="p.type === 'web' ? 'Agrandir la capture' : 'Voir les ' + p.shots.length + ' écrans'"></span>
+                  </button>
+                </div>
 
-          <!-- KAY TECHNOLOGY MOBILE -->
-          <article
-            class="card-h reveal group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
-            <div
-              class="w-full h-64 bg-zinc-200 dark:bg-zinc-800 flex items-center overflow-x-auto snap-x snap-mandatory gap-4 px-6 py-4 hide-scrollbar"
-              style="scrollbar-width: none; -ms-overflow-style: none;">
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_1.webp" class="w-full h-full object-contain" alt="Carre 1"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_2.webp" class="w-full h-full object-contain" alt="Carre 2"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_3.webp" class="w-full h-full object-contain" alt="Carre 3"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_4.webp" class="w-full h-full object-contain" alt="Carre 4"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_5.webp" class="w-full h-full object-contain" alt="Carre 5"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_6.webp" class="w-full h-full object-contain" alt="Carre 6"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_7.webp" class="w-full h-full object-contain" alt="Carre 7"
-                  loading="lazy">
-              </div>
-              <div
-                class="snap-center shrink-0 w-auto h-full rounded-xl overflow-hidden shadow-lg border border-zinc-300 dark:border-zinc-700 bg-black">
-                <img src="./picture/carre-picture/carre_8.webp" class="w-full h-full object-contain" alt="Carre 8"
-                  loading="lazy">
-              </div>
-            </div>
-            <div class="p-6">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span
-                  class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">KAY
-                  TECHNOLOGY</span>
-                <span
-                  class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Oct
-                  2023 - Mai 2025</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-1.5">Développeur Mobile
-                (CARRE-ONLINE)</h3>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Application mobile (Android) pour SMTR CARRE (ONCF). Gestion des chauffeurs, missions et rotations.
-                Flutter, Provider, MVVM, appels sécurisés avec Dio.
-              </p>
-            </div>
-          </article>
+                <!-- galerie -->
+                <div class="stage lg:col-span-7 relative" :style="'--glow:' + p.color"
+                  :class="pi % 2 ? 'lg:order-1' : ''">
 
-          <!-- KAY TECHNOLOGY WEB -->
-          <article
-            class="card-h reveal group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
-            <div class="w-full h-48 bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center overflow-hidden">
-              <img src="./picture/metaphore-picture/metaphore.jpeg" class="w-full h-full object-cover" alt="Metaphore"
-                loading="lazy">
-            </div>
-            <div class="p-6">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span
-                  class="text-xs bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700 px-3 py-1 rounded-full">KAY
-                  TECHNOLOGY</span>
-                <span
-                  class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Web</span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-1.5">METAPHORE</h3>
-              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Développement de systèmes web de gestion logistique.
-                Interfaces réactives, tests unitaires et intégration d'APIs complexes.
-              </p>
-            </div>
-          </article>
+                  <!-- mobile : téléphones -->
+                  <template x-if="p.type === 'mobile'">
+                    <div class="relative h-full flex flex-col justify-center py-10">
+                      <div class="gal flex gap-5 overflow-x-auto snap-x snap-mandatory px-8 md:px-10 pb-2"
+                        @scroll.passive="p.prog = $el.scrollLeft / Math.max(1, $el.scrollWidth - $el.clientWidth)">
+                        <template x-for="(s, si) in p.shots" :key="s.src">
+                          <figure class="snap-center shrink-0 flex flex-col items-center gap-3">
+                            <button type="button" class="phone" @click="openLb(pi, si)"
+                              :aria-label="'Agrandir : ' + p.title + ' — ' + s.cap">
+                              <img :src="s.src" :alt="p.title + ' — ' + s.cap" loading="lazy" decoding="async"
+                                width="390" height="845">
+                            </button>
+                            <figcaption class="text-xs text-zinc-500 dark:text-zinc-400" x-text="s.cap"></figcaption>
+                          </figure>
+                        </template>
+                      </div>
 
+                      <div class="flex items-center gap-4 px-8 md:px-10 mt-6">
+                        <div class="flex-1 h-1 rounded-full bg-zinc-900/10 dark:bg-white/10 overflow-hidden">
+                          <div class="h-full rounded-full bg-accent transition-[width] duration-150"
+                            :style="'width:' + Math.max(12, (p.prog || 0) * 100) + '%'"></div>
+                        </div>
+                        <button type="button" class="gal-btn" @click="slide($event, -1)" aria-label="Écrans précédents">
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                          </svg>
+                        </button>
+                        <button type="button" class="gal-btn" @click="slide($event, 1)" aria-label="Écrans suivants">
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- web : navigateur -->
+                  <template x-if="p.type === 'web'">
+                    <div class="h-full flex items-center p-6 md:p-10">
+                      <button type="button" class="browser w-full" @click="openLb(pi, 0)"
+                        :aria-label="'Agrandir : ' + p.title">
+                        <div class="browser-bar">
+                          <span></span><span></span><span></span>
+                          <div class="browser-url" x-text="p.url || p.title.toLowerCase()"></div>
+                        </div>
+                        <img :src="p.shots[0].src" :alt="p.title + ' — ' + p.shots[0].cap" loading="lazy"
+                          decoding="async" width="1600" height="730">
+                      </button>
+                    </div>
+                  </template>
+                </div>
+
+              </div>
+            </article>
+          </template>
         </div>
       </div>
     </section>
@@ -697,7 +778,7 @@
 
           <div class="reveal order-2 md:order-1">
             <div class="pf w-full aspect-square max-w-sm mx-auto rounded-3xl">
-              <img src="./picture/link.png" alt="Bakouch Saad" loading="lazy">
+              <img src="./picture/web/profile.webp" alt="Bakouch Saad" loading="lazy">
             </div>
           </div>
 
@@ -932,11 +1013,85 @@
 
   <footer class="border-t border-zinc-100 dark:border-zinc-900">
     <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-zinc-400">© <span id="yr"></span> Bakouch Saad. All rights reserved. <br> <a
-          href="https://lbegey78.gumroad.com/" target="_blank" class="font-bold"></a> </p>
+      <p class="text-sm text-zinc-400">© <span id="yr"></span> Bakouch Saad. Tous droits réservés.</p>
+      <div class="flex items-center gap-5 text-sm text-zinc-400">
+        <a href="mailto:Saadbakouch.dev@gmail.com" class="hover:text-accent transition-colors">Email</a>
+        <a href="https://github.com/BAKOUCHSAAD" target="_blank" rel="noopener noreferrer"
+          class="hover:text-accent transition-colors">GitHub</a>
+        <a href="#hero" class="hover:text-accent transition-colors">Haut de page ↑</a>
+      </div>
 
     </div>
   </footer>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div x-show="lb.open" x-cloak x-transition.opacity.duration.200ms
+    class="fixed inset-0 z-[100] bg-zinc-950/95 backdrop-blur-sm flex flex-col" role="dialog" aria-modal="true"
+    :aria-label="cur() && cur().p.title" @keydown.window.escape="lb.open && closeLb()"
+    @keydown.window.arrow-right="lb.open && go(1)" @keydown.window.arrow-left="lb.open && go(-1)"
+    @touchstart.passive="tx = $event.touches[0].clientX"
+    @touchend.passive="(d => Math.abs(d) > 50 && go(d < 0 ? 1 : -1))($event.changedTouches[0].clientX - tx)">
+
+    <template x-if="cur()">
+      <div class="flex flex-col h-full">
+        <!-- haut -->
+        <div class="flex items-center justify-between gap-4 px-5 md:px-8 h-16 shrink-0 text-white">
+          <div class="min-w-0">
+            <p class="font-display font-bold truncate" x-text="cur().p.title"></p>
+            <p class="text-xs text-zinc-400 truncate">
+              <span x-text="cur().s.cap"></span>
+              <span x-show="cur().p.shots.length > 1"> · <span x-text="lb.i + 1"></span> / <span
+                  x-text="cur().p.shots.length"></span></span>
+            </p>
+          </div>
+          <button type="button" @click="closeLb()" x-ref="lbClose"
+            class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            aria-label="Fermer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- image -->
+        <div class="relative flex-1 min-h-0 flex items-center justify-center px-4 md:px-20" @click.self="closeLb()">
+          <button type="button" x-show="cur().p.shots.length > 1" @click="go(-1)"
+            class="lb-nav left-2 md:left-6" aria-label="Écran précédent">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div x-show="cur().p.type === 'mobile'" class="phone phone-lg">
+            <img :src="cur().s.src" :alt="cur().p.title + ' — ' + cur().s.cap">
+          </div>
+          <img x-show="cur().p.type === 'web'" :src="cur().s.src" :alt="cur().p.title + ' — ' + cur().s.cap"
+            class="max-w-full rounded-xl shadow-2xl object-contain" style="max-height:calc(100dvh - 8rem)">
+
+          <button type="button" x-show="cur().p.shots.length > 1" @click="go(1)"
+            class="lb-nav right-2 md:right-6" aria-label="Écran suivant">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- miniatures -->
+        <div x-show="cur().p.shots.length > 1" class="shrink-0 py-4">
+          <div class="flex gap-2 justify-start md:justify-center overflow-x-auto px-5 no-sb">
+            <template x-for="(s, si) in cur().p.shots" :key="s.src">
+              <button type="button" @click="lb.i = si"
+                class="shrink-0 w-11 h-[95px] rounded-lg overflow-hidden border-2 transition-all"
+                :class="si === lb.i ? 'border-accent opacity-100' : 'border-transparent opacity-40 hover:opacity-80'"
+                :aria-label="s.cap" :aria-current="si === lb.i">
+                <img :src="s.src" alt="" class="w-full h-full object-cover object-top" loading="lazy">
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
 
   <script>
     function app() {
@@ -945,6 +1100,135 @@
         mm: false,
         sc: false,
         s: 'hero',
+        lb: { open: false, p: 0, i: 0 },
+        tx: 0,
+
+        projects: [
+          {
+            id: 'gcar', type: 'mobile', color: '#E30613',
+            company: 'G4S Maroc', period: '', kind: 'Mobile · Backend · Web',
+            title: 'G-CAR — Gestion de flotte',
+            summary: "Développement complet de l'application mobile et du backend Spring Boot pour la gestion de la flotte automobile, ainsi que du backoffice web « Carnet de Bord » pour la supervision.",
+            highlights: [
+              'Affectation des véhicules aux collaborateurs',
+              'Cartes carburant, pleins et lavages',
+              'Déclaration et suivi des incidents',
+              'Synchronisation en temps réel et notifications',
+              'Backoffice web « Carnet de Bord »'
+            ],
+            stack: ['Flutter', 'Spring Boot', 'API REST', 'Web'],
+            shots: [
+              { src: './picture/web/g-car/app_dash.webp', cap: 'Lanceur G4S Mobile' },
+              { src: './picture/web/g-car/home.webp', cap: 'Voiture actuelle' },
+              { src: './picture/web/g-car/home_grise.webp', cap: 'Actions rapides' },
+              { src: './picture/web/g-car/operation.webp', cap: 'Opérations' },
+              { src: './picture/web/g-car/remplir_gazoil.webp', cap: 'Plein de gazoil' },
+              { src: './picture/web/g-car/lavage.webp', cap: 'Lavage' },
+              { src: './picture/web/g-car/local.webp', cap: 'Géolocalisation' },
+              { src: './picture/web/g-car/profil.webp', cap: 'Profil' },
+              { src: './picture/web/g-car/notif.webp', cap: 'Notifications push' }
+            ]
+          },
+          {
+            id: 'groster', type: 'mobile', color: '#E30613',
+            company: 'G4S Maroc', period: '', kind: 'Mobile',
+            title: 'G-ROSTER — Planning & RH',
+            summary: "Application de gestion des plannings et des affectations du personnel : consultation des rotations, pointage, présences et demandes RH.",
+            highlights: [
+              'Planning hebdomadaire par projet et par agent',
+              'Pointage et validation des présences',
+              'Recherche et filtrage par matricule',
+              'Composants Flutter réutilisables'
+            ],
+            stack: ['Flutter', 'API REST'],
+            shots: [
+              { src: './picture/web/g-roster/roster_6.webp', cap: 'Connexion' },
+              { src: './picture/web/g-roster/roster_1.webp', cap: 'Planning hebdomadaire' },
+              { src: './picture/web/g-roster/roster_5.webp', cap: 'Filtre par semaine' },
+              { src: './picture/web/g-roster/roster_4.webp', cap: 'Recherche par matricule' },
+              { src: './picture/web/g-roster/roster_2.webp', cap: 'Détail du pointage' },
+              { src: './picture/web/g-roster/roster_3.webp', cap: 'Enregistrer un pointage' }
+            ]
+          },
+          {
+            id: 'gteck', type: 'mobile', color: '#1E3A5F',
+            company: 'G4S Maroc', period: '', kind: 'Mobile',
+            title: 'G-TECK — Support & Ticketing',
+            summary: "Application mobile de support technique pour les techniciens terrain, connectée à iTop pour gérer le cycle complet des tickets.",
+            highlights: [
+              'Intégration de l’API iTop (création, suivi des tickets)',
+              'Statuts, priorités et traçabilité complète',
+              'Temps de travail et de conduite détectés automatiquement'
+            ],
+            stack: ['Flutter', 'API iTop', 'GPS'],
+            shots: [
+              { src: './picture/web/g-tech/tech_2.webp', cap: 'Tableau de bord' },
+              { src: './picture/web/g-tech/tech_1.webp', cap: 'Détail du ticket' },
+              { src: './picture/web/g-tech/tech_3.webp', cap: 'Temps de conduite' },
+              { src: './picture/web/g-tech/tech_4.webp', cap: 'Profil' }
+            ]
+          },
+          {
+            id: 'carre', type: 'mobile', color: '#E30613',
+            company: 'KAY TECHNOLOGY', period: 'Oct 2023 – Mai 2025', kind: 'Mobile · Android',
+            title: 'CARRE-ONLINE',
+            summary: "Application Android pour SMTR CARRE (ONCF) : gestion des chauffeurs, des expéditions, des missions et des tournées de livraison.",
+            highlights: [
+              'Suivi des expéditions et des tournées',
+              'Planning des visites commerciales',
+              'Encaissements et retours (BL, factures)',
+              'Architecture MVVM, appels API sécurisés avec Dio'
+            ],
+            stack: ['Flutter', 'Provider', 'MVVM', 'Dio'],
+            shots: [
+              { src: './picture/web/carre/carre_4.webp', cap: 'Connexion' },
+              { src: './picture/web/carre/carre_8.webp', cap: 'Tableau de bord' },
+              { src: './picture/web/carre/carre_3.webp', cap: 'Expéditions en cours' },
+              { src: './picture/web/carre/carre_1.webp', cap: 'Détail expédition' },
+              { src: './picture/web/carre/carre_2.webp', cap: 'Livraison' },
+              { src: './picture/web/carre/carre_6.webp', cap: 'Tournées de livraison' },
+              { src: './picture/web/carre/carre_5.webp', cap: 'Visites commerciales' },
+              { src: './picture/web/carre/carre_7.webp', cap: 'Processus' }
+            ]
+          },
+          {
+            id: 'metaphore', type: 'web', color: '#0EA5E9', url: 'metaphore · tableau de bord',
+            company: 'KAY TECHNOLOGY', period: '', kind: 'Web',
+            title: 'METAPHORE — Logistique',
+            summary: "Développement de systèmes web de gestion logistique : tableaux de bord d'exploitation, facturation et suivi des expéditions.",
+            highlights: [
+              'Interfaces réactives',
+              'Intégration d’APIs complexes',
+              'Tests unitaires'
+            ],
+            stack: ['Web', 'API REST', 'Tests unitaires'],
+            shots: [
+              { src: './picture/web/metaphore.webp', cap: 'Tableau de bord' }
+            ]
+          }
+        ],
+
+        cur() {
+          const p = this.projects[this.lb.p];
+          return p ? { p, s: p.shots[this.lb.i] } : null;
+        },
+        openLb(p, i) {
+          this.lb = { open: true, p, i };
+          document.documentElement.style.overflow = 'hidden';
+          this.$nextTick(() => this.$refs.lbClose && this.$refs.lbClose.focus());
+        },
+        closeLb() {
+          this.lb.open = false;
+          document.documentElement.style.overflow = '';
+        },
+        go(d) {
+          const n = this.projects[this.lb.p].shots.length;
+          this.lb.i = (this.lb.i + d + n) % n;
+        },
+        slide(e, d) {
+          const g = e.currentTarget.closest('.stage').querySelector('.gal');
+          g.scrollBy({ left: d * g.clientWidth * 0.8, behavior: 'smooth' });
+        },
 
         init() {
           // dark mode
@@ -959,7 +1243,7 @@
           }, { passive: true });
 
           // reveal
-          const io = new IntersectionObserver(entries => {
+          const io = window.revealIO = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
           }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
           document.querySelectorAll('.reveal').forEach(el => io.observe(el));
